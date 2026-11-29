@@ -1,0 +1,762 @@
+/* ============================================================
+   Jellyfin Web — DEEP BLUE GLASS
+   Основа: smoke-glass.css. Глубокий тёмно-синий фон,
+   стеклянные панели и контурный (line) стиль иконок.
+
+   Проверено на Jellyfin Server 12.4.0 (веб-клиент из того же
+   образа), встроенная тема — Dark.
+   ============================================================ */
+
+/* 1. Палитра ---------------------------------------------------
+   Все значения идут через штатные токены MUI (--jf-*), поэтому
+   цвет меняется сразу во всех компонентах клиента. */
+
+:root {
+  --dbg-bg: #070e1c;
+  --dbg-bg-deep: #040a15;
+  --dbg-panel: #0d1a2e;
+  --dbg-panel-raised: #12243c;
+  --dbg-glass: rgba(8, 17, 32, .74);
+  --dbg-glass-dense: rgba(7, 14, 27, .93);
+  --dbg-line: rgba(126, 170, 255, .16);
+  --dbg-line-strong: rgba(126, 170, 255, .32);
+  --dbg-accent: #4d8dff;
+  --dbg-accent-light: #7fb0ff;
+  --dbg-accent-dark: #2b62c9;
+  --dbg-accent-soft: rgba(77, 141, 255, .14);
+  --dbg-ink: #e8eefc;
+  --dbg-muted: #9db1d2;
+  --dbg-shadow: 0 10px 30px rgba(2, 7, 18, .55);
+  --dbg-shadow-soft: 0 4px 14px rgba(2, 7, 18, .40);
+
+  --jf-palette-background-default: var(--dbg-bg);
+  --jf-palette-background-paper: var(--dbg-panel);
+  --jf-palette-background-defaultChannel: 7 14 28;
+  --jf-palette-background-paperChannel: 13 26 46;
+
+  --jf-palette-AppBar-defaultBg: var(--dbg-panel);
+  --jf-palette-AppBar-transparentBg: var(--dbg-glass);
+  --jf-palette-AppBar-darkBg: var(--dbg-bg-deep);
+  --jf-palette-AppBar-gradient: linear-gradient(180deg, rgba(18, 36, 60, .92), rgba(10, 20, 36, .88));
+
+  --jf-palette-primary-main: var(--dbg-accent);
+  --jf-palette-primary-light: var(--dbg-accent-light);
+  --jf-palette-primary-dark: var(--dbg-accent-dark);
+  --jf-palette-primary-contrastText: #04101f;
+  --jf-palette-primary-mainChannel: 77 141 255;
+  --jf-palette-primary-lightChannel: 127 176 255;
+  --jf-palette-primary-darkChannel: 43 98 201;
+  --jf-palette-primary-contrastTextChannel: 4 16 31;
+
+  --jf-palette-secondary-main: var(--dbg-accent);
+  --jf-palette-secondary-light: var(--dbg-accent-light);
+  --jf-palette-secondary-dark: var(--dbg-accent-dark);
+  --jf-palette-secondary-contrastText: #04101f;
+  --jf-palette-secondary-mainChannel: 77 141 255;
+  --jf-palette-secondary-lightChannel: 127 176 255;
+  --jf-palette-secondary-darkChannel: 43 98 201;
+  --jf-palette-secondary-contrastTextChannel: 4 16 31;
+
+  --jf-palette-text-primary: var(--dbg-ink);
+  --jf-palette-text-secondary: var(--dbg-muted);
+  --jf-palette-text-disabled: rgba(232, 238, 252, .34);
+  --jf-palette-text-icon: #b9caea;
+  --jf-palette-text-primaryChannel: 232 238 252;
+  --jf-palette-text-secondaryChannel: 157 177 210;
+
+  --jf-palette-divider: var(--dbg-line);
+  --jf-palette-dividerChannel: 126 170 255;
+
+  --jf-palette-action-active: #cfe0ff;
+  --jf-palette-action-hover: rgba(126, 170, 255, .08);
+  --jf-palette-action-selected: rgba(126, 170, 255, .16);
+  --jf-palette-action-focus: rgba(126, 170, 255, .26);
+  --jf-palette-action-disabled: rgba(232, 238, 252, .34);
+  --jf-palette-action-disabledBackground: rgba(126, 170, 255, .12);
+  --jf-palette-action-activeChannel: 207 224 255;
+  --jf-palette-action-selectedChannel: 126 170 255;
+
+  --jf-palette-error-main: #ff6b81;
+  --jf-palette-error-light: #ff97a8;
+  --jf-palette-error-dark: #c9405a;
+  --jf-palette-error-contrastText: #180509;
+  --jf-palette-error-mainChannel: 255 107 129;
+  --jf-palette-error-lightChannel: 255 151 168;
+  --jf-palette-error-darkChannel: 201 64 90;
+  --jf-palette-error-contrastTextChannel: 24 5 9;
+
+  --jf-palette-warning-main: #ffb74d;
+  --jf-palette-warning-light: #ffd08a;
+  --jf-palette-warning-dark: #c78a26;
+  --jf-palette-warning-contrastText: #150e02;
+  --jf-palette-warning-mainChannel: 255 183 77;
+  --jf-palette-warning-lightChannel: 255 208 138;
+  --jf-palette-warning-darkChannel: 199 138 38;
+  --jf-palette-warning-contrastTextChannel: 21 14 2;
+
+  --jf-palette-info-main: #58b3ea;
+  --jf-palette-info-light: #8ed0f5;
+  --jf-palette-info-dark: #2f83b4;
+  --jf-palette-info-contrastText: #030c14;
+  --jf-palette-info-mainChannel: 88 179 234;
+  --jf-palette-info-lightChannel: 142 208 245;
+  --jf-palette-info-darkChannel: 47 131 180;
+  --jf-palette-info-contrastTextChannel: 3 12 20;
+
+  --jf-palette-success-main: #4fd1a5;
+  --jf-palette-success-light: #86e6c4;
+  --jf-palette-success-dark: #2b9d78;
+  --jf-palette-success-contrastText: #020f0b;
+  --jf-palette-success-mainChannel: 79 209 165;
+  --jf-palette-success-lightChannel: 134 230 196;
+  --jf-palette-success-darkChannel: 43 157 120;
+  --jf-palette-success-contrastTextChannel: 2 15 11;
+
+  --jf-palette-starIcon-main: #ffc857;
+  --jf-palette-starIcon-mainChannel: 255 200 87;
+
+  --jf-palette-common-background: var(--dbg-bg);
+  --jf-palette-common-backgroundChannel: 7 14 28;
+  --jf-palette-common-onBackground: var(--dbg-ink);
+  --jf-palette-common-onBackgroundChannel: 232 238 252;
+
+  --jf-palette-SnackbarContent-bg: var(--dbg-panel-raised);
+  --jf-palette-SnackbarContent-color: var(--dbg-ink);
+  --jf-palette-Tooltip-bg: #152740;
+  --jf-palette-Tooltip-color: var(--dbg-ink);
+  --jf-palette-Skeleton-bg: rgba(126, 170, 255, .10);
+  --jf-palette-FilledInput-bg: rgba(7, 15, 29, .72);
+  --jf-palette-FilledInput-hoverBg: rgba(10, 20, 37, .86);
+  --jf-palette-FilledInput-disabledBg: rgba(7, 15, 29, .40);
+  --jf-palette-Switch-defaultColor: #6f86a8;
+  --jf-palette-Chip-defaultBorder: var(--dbg-line);
+  --jf-palette-Chip-defaultIconColor: var(--dbg-muted);
+
+  /* Вторичные кнопки в тёмной схеме по умолчанию серые (#424242). */
+  --jf-palette-Button-inheritContainedBg: rgba(126, 170, 255, .10);
+  --jf-palette-Button-inheritContainedHoverBg: rgba(126, 170, 255, .18);
+
+  --jf-shape-borderRadius: 10px;
+  --jf-card-borderRadius: 14px;
+
+  /* Тени с синим подтоном вместо нейтрального чёрного. */
+  --jf-shadows-0: none;
+  --jf-shadows-1: 0 1px 3px rgba(2, 7, 18, .55);
+  --jf-shadows-2: 0 2px 6px rgba(2, 7, 18, .50);
+  --jf-shadows-3: 0 4px 12px rgba(2, 7, 18, .50);
+  --jf-shadows-4: 0 6px 18px rgba(2, 7, 18, .52);
+  --jf-shadows-8: 0 12px 34px rgba(2, 7, 18, .58);
+  --jf-shadows-16: 0 18px 48px rgba(2, 7, 18, .62);
+  --jf-shadows-24: 0 26px 64px rgba(2, 7, 18, .68);
+}
+
+/* 2. Фон ------------------------------------------------------ */
+
+html,
+.skinBody,
+.backgroundContainer {
+  background-color: var(--dbg-bg) !important;
+  color: var(--dbg-ink);
+}
+
+/* Мягкие синие пятна вместо плоского чёрного фона. */
+.backgroundContainer:not(.withBackdrop):not(.backgroundContainer-transparent) {
+  background-image:
+    radial-gradient(58rem 34rem at 78% -8%, rgba(46, 96, 178, .34), transparent 70%),
+    radial-gradient(42rem 30rem at 8% 104%, rgba(30, 74, 140, .22), transparent 72%),
+    linear-gradient(180deg, #0a1424 0%, var(--dbg-bg) 46%, var(--dbg-bg-deep) 100%) !important;
+}
+
+.backgroundContainer.withBackdrop {
+  background-image: linear-gradient(
+    180deg,
+    rgba(7, 14, 28, .30) 0%,
+    rgba(7, 14, 28, .42) 34%,
+    rgba(7, 14, 28, .90) 74%,
+    var(--dbg-bg) 100%
+  ) !important;
+  opacity: 1;
+}
+
+/* 3. Верхняя панель ------------------------------------------- */
+
+.skinHeader,
+.skinHeader.skinHeader-withBackground,
+.skinHeader.skinHeader-blurred,
+.skinHeader.skinHeader-withBackground.skinHeader-blurred,
+header.MuiAppBar-root {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--dbg-ink) !important;
+  box-shadow: none !important;
+}
+
+/* Тонированное стекло появляется только когда под шапкой контент:
+   на пустом фоне остаётся прозрачность. Штатный класс .semiTransparent
+   отключает blur, поэтому здесь он возвращается с !important. */
+.skinHeader.skinHeader-withBackground,
+.skinHeader.skinHeader-blurred,
+.skinHeader.skinHeader-withBackground.skinHeader-blurred {
+  background-color: var(--dbg-glass-dense) !important;
+  background-image: linear-gradient(180deg, rgba(22, 42, 74, .55), transparent) !important;
+  border-bottom: 1px solid var(--dbg-line);
+}
+
+.skinHeader .headerTop,
+.skinHeader .headerTabs {
+  background: transparent !important;
+}
+
+/* Кнопки шапки: общая скруглённая форма и подсветка наведения. */
+.skinHeader .paper-icon-button-light,
+.skinHeader button.MuiIconButton-root,
+.skinHeader .MuiButtonBase-root.MuiButton-root {
+  border-radius: 10px;
+  color: var(--dbg-ink);
+}
+
+.skinHeader .paper-icon-button-light:hover,
+.skinHeader button.MuiIconButton-root:hover,
+.skinHeader .MuiButtonBase-root.MuiButton-root:hover {
+  background-color: var(--dbg-accent-soft) !important;
+}
+
+/* 4. Боковое меню --------------------------------------------- */
+
+.mainDrawer {
+  background-color: var(--dbg-panel) !important;
+  background-image: linear-gradient(180deg, rgba(24, 46, 80, .55), transparent 40%) !important;
+  border-right: 1px solid var(--dbg-line);
+  color: var(--dbg-ink);
+}
+
+/* Штатные стили задают radius/margin через !important. */
+.navMenuOption {
+  border-radius: 10px !important;
+  margin: 2px 8px !important;
+  transition: background-color .14s ease, color .14s ease;
+}
+
+.navMenuOption:hover {
+  background-color: var(--dbg-accent-soft) !important;
+  color: var(--dbg-ink) !important;
+}
+
+.navMenuOption-selected,
+.navMenuOption.is-active {
+  background-color: rgba(77, 141, 255, .18) !important;
+  color: var(--dbg-accent-light) !important;
+  box-shadow: inset 3px 0 0 var(--dbg-accent);
+}
+
+/* 5. Карточки -------------------------------------------------- */
+
+.cardBox,
+.cardScalable,
+.cardPadder,
+.cardImageContainer,
+.cardOverlayContainer,
+.itemDetailImage {
+  border-radius: var(--jf-card-borderRadius) !important;
+}
+
+.cardBox {
+  transition: transform .18s ease, filter .18s ease;
+}
+
+/* Затемнение снизу постера ради читаемости подписи и значков. */
+.cardOverlayContainer {
+  background-image: linear-gradient(
+    180deg,
+    transparent 58%,
+    rgba(4, 10, 20, .30) 78%,
+    rgba(4, 10, 20, .78) 100%
+  );
+}
+
+.cardScalable {
+  box-shadow: 0 0 0 1px rgba(126, 170, 255, .10), var(--dbg-shadow-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardBox:hover .cardScalable {
+    box-shadow: 0 0 0 1px var(--dbg-line-strong), 0 12px 26px rgba(2, 7, 18, .62);
+  }
+}
+
+.cardText {
+  color: var(--dbg-ink);
+}
+
+.cardText-first {
+  font-weight: 600;
+}
+
+.cardText-secondary,
+.secondaryText {
+  color: var(--dbg-muted) !important;
+}
+
+/* Индикаторы и кнопки поверх постера. */
+.cardOverlayButton,
+.cardOverlayFab-primary {
+  border-radius: 999px;
+  background-color: rgba(6, 14, 27, .72) !important;
+  color: var(--dbg-ink);
+  border: 1px solid var(--dbg-line);
+}
+
+.cardOverlayButton:hover {
+  background-color: var(--dbg-accent-soft) !important;
+  color: var(--dbg-accent-light);
+}
+
+/* 6. Страница фильма ------------------------------------------ */
+
+#itemDetailPage .detailRibbon,
+.itemDetailPage .detailRibbon,
+.detailRibbon {
+  background-color: var(--dbg-glass-dense) !important;
+  background-image: linear-gradient(180deg, rgba(26, 50, 86, .45), transparent) !important;
+  box-shadow: inset 0 1px var(--dbg-line), inset 0 -1px var(--dbg-line);
+  color: var(--dbg-ink) !important;
+}
+
+#itemDetailPage .detailPagePrimaryContainer,
+.itemDetailPage .detailPagePrimaryContainer {
+  background-image: linear-gradient(180deg, rgba(13, 26, 46, .96) 0%, rgba(7, 14, 28, .92) 100%) !important;
+}
+
+#itemDetailPage .detailPagePrimaryContent,
+.itemDetailPage .detailPagePrimaryContent {
+  background: transparent !important;
+}
+
+#itemDetailPage .detailPageSecondaryContainer,
+.itemDetailPage .detailPageSecondaryContainer {
+  background-image: linear-gradient(180deg, rgba(7, 14, 28, .92), var(--dbg-bg) 260px) !important;
+}
+
+.noBackdropTransparency .detailPageWrapperContainer {
+  background-color: var(--dbg-bg) !important;
+  background-image: linear-gradient(180deg, rgba(13, 26, 46, .90), var(--dbg-bg) 24rem) !important;
+}
+
+.itemDetailPage .itemName,
+#itemDetailPage .itemName {
+  color: var(--dbg-ink) !important;
+}
+
+.detailImageContainer img,
+.itemDetailImage {
+  border-radius: 16px !important;
+  box-shadow: var(--dbg-shadow), 0 0 0 1px rgba(126, 170, 255, .12);
+}
+
+/* 7. Кнопки ---------------------------------------------------- */
+
+.raised,
+.detailButton,
+.button-submit,
+.emby-button.raised,
+.mainDetailButtons .emby-button {
+  border-radius: 10px !important;
+  text-transform: none !important;
+}
+
+.button-submit,
+.raised.button-submit {
+  background-color: var(--dbg-accent) !important;
+  color: #04101f !important;
+  font-weight: 600;
+}
+
+.button-submit:hover,
+.raised.button-submit:hover {
+  background-color: var(--dbg-accent-light) !important;
+}
+
+/* Вторичные кнопки: полупрозрачная синяя подложка с тонкой рамкой
+   вместо серого прямоугольника тёмной схемы. */
+.raised.cancel,
+.emby-button.raised:not(.button-submit):not(.button-delete) {
+  background-color: var(--jf-palette-Button-inheritContainedBg) !important;
+  border: 1px solid var(--dbg-line) !important;
+  color: var(--dbg-ink) !important;
+}
+
+.raised.cancel:hover,
+.emby-button.raised:not(.button-submit):not(.button-delete):hover {
+  background-color: var(--jf-palette-Button-inheritContainedHoverBg) !important;
+  border-color: var(--dbg-line-strong) !important;
+}
+
+/* Плоские кнопки получают мягкую подсветку вместо резкой рамки. */
+.button-flat,
+.paper-icon-button-light {
+  border-radius: 10px;
+}
+
+.button-flat:hover,
+.paper-icon-button-light:hover {
+  background-color: var(--dbg-accent-soft) !important;
+}
+
+/* 8. Поля ввода ------------------------------------------------ */
+
+.emby-input,
+.emby-textarea,
+.emby-select,
+.MuiFilledInput-root,
+.MuiOutlinedInput-root {
+  border-radius: 10px !important;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select {
+  background-color: var(--jf-palette-FilledInput-bg) !important;
+  border: 1px solid var(--dbg-line) !important;
+  color: var(--dbg-ink) !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus,
+.MuiFilledInput-root.Mui-focused,
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--dbg-accent) !important;
+  box-shadow: 0 0 0 3px rgba(77, 141, 255, .18);
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root:hover::before {
+  border-bottom-color: var(--dbg-line) !important;
+}
+
+.MuiFilledInput-root.Mui-focused::after {
+  border-bottom-color: var(--dbg-accent) !important;
+}
+
+.MuiInputLabel-root {
+  color: var(--dbg-muted);
+}
+
+/* Чекбоксы: штатная рамка .14em + галочка Material Icons. */
+.emby-checkbox-label .checkboxOutline {
+  border-width: 1.5px;
+  border-radius: 6px;
+  border-color: var(--dbg-line-strong);
+  transition: background-color .14s ease, border-color .14s ease;
+}
+
+.emby-checkbox-label:hover .checkboxOutline {
+  border-color: var(--dbg-accent);
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+  background-color: var(--dbg-accent) !important;
+  border-color: var(--dbg-accent) !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon {
+  background-color: transparent !important;
+  color: #04101f;
+}
+
+.emby-checkbox:focus-visible + span + .checkboxOutline {
+  outline: 2px solid var(--dbg-accent);
+  outline-offset: 2px;
+}
+
+/* 9. Диалоги, меню, панели ------------------------------------ */
+
+.dialog,
+.formDialog,
+.actionSheet,
+.MuiDialog-paper,
+.MuiMenu-paper,
+.MuiPopover-paper {
+  background-color: var(--dbg-glass-dense) !important;
+  background-image: linear-gradient(180deg, rgba(24, 46, 80, .40), transparent 140px) !important;
+  border: 1px solid var(--dbg-line);
+  box-shadow: var(--dbg-shadow) !important;
+  color: var(--dbg-ink);
+}
+
+.dialog,
+.MuiDialog-paper {
+  border-radius: 18px !important;
+}
+
+.actionSheet,
+.MuiMenu-paper,
+.MuiPopover-paper {
+  border-radius: 14px !important;
+}
+
+.formDialogHeader,
+.formDialogFooter {
+  background: transparent !important;
+}
+
+.dialogBackdrop,
+.MuiBackdrop-root,
+.MuiModal-backdrop {
+  background-color: rgba(3, 8, 16, .62) !important;
+}
+
+.paperList,
+.visualCardBox {
+  background-color: var(--jf-palette-background-paper) !important;
+  border: 1px solid var(--dbg-line);
+  border-radius: 14px;
+}
+
+.MuiMenuItem-root {
+  border-radius: 8px;
+  margin: 2px 6px;
+}
+
+.listItem,
+.listItemBody {
+  border-radius: 10px;
+}
+
+/* 10. Табы, бейджи, прогресс ---------------------------------- */
+
+.emby-tab-button {
+  border-radius: 999px;
+}
+
+.emby-tab-button-active,
+.MuiTab-root.Mui-selected {
+  color: var(--dbg-accent-light) !important;
+}
+
+.emby-tabs-slider,
+.MuiTabs-indicator {
+  background-color: var(--dbg-accent) !important;
+  border-radius: 999px;
+}
+
+.MuiBadge-badge {
+  font-weight: 600;
+}
+
+.MuiLinearProgress-bar,
+.progressring {
+  color: var(--dbg-accent);
+}
+
+.progressring {
+  filter: drop-shadow(0 0 4px rgba(77, 141, 255, .45));
+}
+
+/* 10a. Легаси-акцент ------------------------------------------
+   Часть штатных стилей (включая плеер и дерево метаданных)
+   содержит жёстко заданный #00a4dc вместо токенов палитры.
+   Стили jsTree подключаются позже пользовательского CSS, поэтому
+   селекторы усилены префиксом html, а не порядком подключения. */
+
+html .mdl-spinner__layer-1,
+html .mdl-spinner__layer-2,
+html .mdl-spinner__layer-3,
+html .mdl-spinner__layer-4 {
+  border-color: var(--dbg-accent) !important;
+}
+
+html progress::-webkit-progress-value,
+html progress[aria-valuenow]::before,
+html .playbackProgress > div,
+html .sliderMarker.watched,
+html .iconOsdProgressInner,
+html .mdl-slider-background-lower,
+html .jstree-default .jstree-wholerow-clicked,
+html .listItemIcon:not(.listItemIcon-transparent),
+html .progressring-spiner,
+html .itemProgressBarForeground,
+html .buttonActive,
+html .syncPlayIconCircle {
+  background-color: var(--dbg-accent) !important;
+}
+
+html .button-accent-flat,
+html .button-flat:hover,
+html .button-link,
+html .inputLabelFocused,
+html .selectLabelFocused,
+html .textareaLabelFocused,
+html .emby-select-withcolor:focus,
+html .metadataSidebarIcon,
+html .upNextDialog-countdownText {
+  color: var(--dbg-accent-light) !important;
+}
+
+/* 11. Иконки ---------------------------------------------------
+   Новый стиль: контурные (line) иконки вместо залитых.
+   MUI отдаёт SVG, легаси-часть клиента — лигатуры Material Icons,
+   поэтому стилизуются оба вида. Ширина обводки задана в em,
+   чтобы крупные иконки не выглядели тонкими. */
+
+.MuiSvgIcon-root :is(path, circle, rect, polygon, line, polyline, ellipse) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .material-icons {
+    -webkit-text-stroke: .075em;
+    -webkit-text-fill-color: transparent;
+    paint-order: stroke fill;
+  }
+}
+
+/* Крупные иконки (пустые состояния, логотипы разделов) и галочки
+   в чекбоксах остаются залитыми: тонкий контур там читается хуже. */
+.cardImageIcon.material-icons,
+.material-icons.largeIcon,
+.checkboxIcon {
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke-width: 0;
+}
+
+.MuiIconButton-root,
+.paper-icon-button-light {
+  border-radius: 10px;
+  transition: background-color .14s ease, color .14s ease;
+}
+
+.MuiIconButton-root:hover,
+.paper-icon-button-light:hover {
+  background-color: var(--dbg-accent-soft);
+  color: var(--dbg-accent-light);
+}
+
+.MuiIconButton-root.Mui-disabled,
+.paper-icon-button-light:disabled {
+  color: var(--jf-palette-text-disabled);
+}
+
+/* Метка «просмотрено» в штатной теме окрашена в error; для темы
+   это статус, а не ошибка, поэтому берём акцент. */
+.playstatebutton-icon-played,
+.playstatebutton-played {
+  color: var(--dbg-accent-light) !important;
+}
+
+/* 12. Фокус и прокрутка --------------------------------------- */
+
+.emby-button:focus-visible,
+.card:focus-visible,
+.MuiButtonBase-root:focus-visible,
+.MuiMenuItem-root:focus-visible {
+  outline: 2px solid var(--dbg-accent);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(126, 170, 255, .22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(126, 170, 255, .38);
+  background-clip: padding-box;
+}
+
+/* 13. Размытие стекла ----------------------------------------- */
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .skinHeader.skinHeader-withBackground,
+  .skinHeader.skinHeader-blurred,
+  .skinHeader.skinHeader-withBackground.skinHeader-blurred {
+    background-color: rgba(8, 16, 30, .90) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+    backdrop-filter: blur(16px) saturate(1.2) !important;
+  }
+
+  .detailRibbon,
+  .dialog,
+  .actionSheet,
+  .MuiDialog-paper,
+  .MuiMenu-paper,
+  .MuiPopover-paper {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* 14. Плеер ---------------------------------------------------- */
+
+/* Штатная панель управления видео тянет нейтральный чёрный
+   и собственный акцент #00a4dc из отдельного чанка стилей. */
+.videoOsdBottom {
+  background-image: linear-gradient(0deg, rgba(5, 12, 24, .90), rgba(5, 12, 24, 0)) !important;
+}
+
+.mdl-slider {
+  color: var(--dbg-accent) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background-color: var(--dbg-accent) !important;
+}
+
+.mdl-slider::-moz-range-thumb {
+  background-color: var(--dbg-accent) !important;
+}
+
+.osdTimeText,
+.videoOsdBottom .osdText,
+.videoOsdBottom .material-icons {
+  color: var(--dbg-ink);
+}
+
+/* 15. Адаптация и уменьшение анимаций ------------------------- */
+
+@media (max-width: 768px) {
+  .cardBox,
+  .cardScalable,
+  .cardPadder,
+  .cardImageContainer,
+  .cardOverlayContainer {
+    border-radius: 12px !important;
+  }
+
+  .dialog,
+  .MuiDialog-paper {
+    border-radius: 14px !important;
+  }
+
+  .dialogBackdrop,
+  .MuiBackdrop-root {
+    background-color: rgba(3, 8, 16, .70) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardBox,
+  .emby-button,
+  .navMenuOption,
+  .MuiIconButton-root,
+  .paper-icon-button-light {
+    transition: none !important;
+    transform: none !important;
+  }
+}
