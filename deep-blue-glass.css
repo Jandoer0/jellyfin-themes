@@ -204,12 +204,33 @@ html {
 .skinHeader,
 .skinHeader.skinHeader-withBackground,
 .skinHeader.skinHeader-blurred,
-.skinHeader.skinHeader-withBackground.skinHeader-blurred,
-header.MuiAppBar-root {
+.skinHeader.skinHeader-withBackground.skinHeader-blurred {
   background-color: transparent !important;
   background-image: none !important;
   color: var(--dbg-ink) !important;
   box-shadow: none !important;
+}
+
+/* Шапку 12.x рисует MUI AppBar, а не .skinHeader (тот остаётся пустым).
+   Состояние клиент передаёт классом: пока страница не прокручена —
+   .MuiAppBar-colorTransparent, после прокрутки — .MuiAppBar-colorDefault.
+   Прозрачность допустима только в первом, иначе при прокрутке контент
+   проезжает под шапкой без затемнения. */
+header.MuiAppBar-root {
+  color: var(--dbg-ink) !important;
+}
+
+header.MuiAppBar-root.MuiAppBar-colorTransparent {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+header.MuiAppBar-root.MuiAppBar-colorDefault {
+  background-color: var(--dbg-glass-dense) !important;
+  background-image: linear-gradient(180deg, rgba(22, 42, 74, .55), transparent) !important;
+  /* inset-тень вместо border: толщина шапки не меняется при прокрутке */
+  box-shadow: inset 0 -1px 0 var(--dbg-line) !important;
 }
 
 /* Тонированное стекло появляется только когда под шапкой контент:
@@ -706,7 +727,8 @@ html .upNextDialog-countdownText {
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .skinHeader.skinHeader-withBackground,
   .skinHeader.skinHeader-blurred,
-  .skinHeader.skinHeader-withBackground.skinHeader-blurred {
+  .skinHeader.skinHeader-withBackground.skinHeader-blurred,
+  header.MuiAppBar-root.MuiAppBar-colorDefault {
     background-color: rgba(8, 16, 30, .90) !important;
     -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
     backdrop-filter: blur(16px) saturate(1.2) !important;
